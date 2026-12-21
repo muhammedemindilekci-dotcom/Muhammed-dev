@@ -1,0 +1,7 @@
+DirectoryIndex index.html index.htm index2.html default.php
+
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteBase /
+  RewriteRule ^(istatistikler|istatsitikler)/?$ index.html [L,NC]
+</IfModule>

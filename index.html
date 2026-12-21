@@ -1,0 +1,1307 @@
+<!DOCTYPE html>
+<html lang="tr" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MOTOAPEX | Scooter, Naked, Racing & F/P Ekipman Rehberi</title>
+    <!-- Google Analytics 4 (GA4) İzleme Kodu -->
+    <!-- Kendi Ölçüm Kimliğinizi almak için analytics.google.com adresinden mülk oluşturun ve aşağıdaki G-XXXXXXXXXX yerine yapıştırın. -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-XXXXXXXXXX"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('js', new Date());
+        gtag('config', 'G-XXXXXXXXXX', {
+            page_path: window.location.pathname + window.location.hash
+        });
+    </script>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter & Rajdhani -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Rajdhani:wght@600;700&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Rajdhani', 'sans-serif'],
+                    },
+                    colors: {
+                        apex: {
+                            black: '#070709',
+                            dark: '#0f1014',
+                            card: '#16181f',
+                            border: '#252834',
+                            orange: '#ff5500',
+                            red: '#e61c24',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Karbon Fiber Arka Plan Dokusu */
+        .carbon-bg {
+            background-color: #090a0c;
+            background-image: 
+                linear-gradient(45deg, #121318 25%, transparent 25%), 
+                linear-gradient(-45deg, #121318 25%, transparent 25%), 
+                linear-gradient(45deg, transparent 75%, #121318 75%), 
+                linear-gradient(-45deg, transparent 75%, #121318 75%);
+            background-size: 12px 12px;
+            background-position: 0 0, 0 6px, 6px -6px, -6px 0px;
+        }
+
+        /* Özel Scrollbar */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #070709; }
+        ::-webkit-scrollbar-thumb { background: #252834; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #ff5500; }
+
+        /* Neon ve Hover Efektleri */
+        .text-glow {
+            text-shadow: 0 0 28px rgba(255, 85, 0, 0.5);
+        }
+        .card-hover {
+            transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+        }
+        .card-hover:hover {
+            transform: translateY(-6px);
+            border-color: #ff5500;
+            box-shadow: 0 14px 32px -10px rgba(255, 85, 0, 0.32);
+        }
+
+        /* Modal Açılış Animasyonu */
+        @keyframes modalFadeIn {
+            from { opacity: 0; transform: scale(0.95) translateY(12px); }
+            to { opacity: 1; transform: scale(1) translateY(0); }
+        }
+        .modal-animate {
+            animation: modalFadeIn 0.25s ease-out forwards;
+        }
+    </style>
+</head>
+<body class="bg-apex-black text-gray-100 font-sans antialiased selection:bg-apex-orange selection:text-white overflow-x-hidden">
+
+    <!-- 1. ÜST MENÜ (HEADER) -->
+    <header class="fixed top-0 left-0 right-0 z-40 bg-apex-black/90 backdrop-blur-md border-b border-apex-border">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <!-- Marka Logosu -->
+                <a href="#" class="flex items-center space-x-2.5 group">
+                    <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-apex-orange to-apex-red flex items-center justify-center shadow-lg shadow-apex-orange/30 group-hover:scale-105 transition-transform">
+                        <svg class="w-6 h-6 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/>
+                        </svg>
+                    </div>
+                    <div class="flex flex-col">
+                        <span class="font-display font-bold text-2xl tracking-wider leading-none text-white">MOTO<span class="text-apex-orange">APEX</span></span>
+                        <span class="text-[10px] uppercase tracking-[0.25em] text-gray-400">Performance & Gear</span>
+                    </div>
+                </a>
+
+                <!-- Masaüstü Navigasyon -->
+                <nav class="hidden md:flex items-center space-x-8 text-sm font-medium text-gray-300">
+                    <a href="#motosikletler" class="hover:text-apex-orange transition-colors">Motosikletler</a>
+                    <a href="#karsilastirma" class="hover:text-apex-orange transition-colors">Karşılaştır</a>
+                    <a href="#ekipmanlar" class="hover:text-apex-orange transition-colors">F/P Ekipmanlar</a>
+                </nav>
+
+                <!-- Arama Çubuğu & Mobil Menü -->
+                <div class="flex items-center space-x-3">
+                    <div class="relative hidden sm:block">
+                        <input type="text" id="globalSearch" placeholder="Marka veya model ara..." 
+                            class="w-48 lg:w-64 bg-apex-card border border-apex-border rounded-full py-2 pl-10 pr-4 text-sm text-gray-100 placeholder-gray-500 focus:outline-none focus:border-apex-orange focus:ring-1 focus:ring-apex-orange transition-all">
+                        <svg class="w-4 h-4 text-gray-400 absolute left-3.5 top-2.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
+                        </svg>
+                    </div>
+                    <button id="mobileMenuBtn" class="md:hidden p-2 rounded-lg text-gray-300 hover:text-white hover:bg-apex-card border border-apex-border" aria-label="Menü">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobil Menü Paneli -->
+        <div id="mobileMenu" class="hidden md:hidden bg-apex-dark border-b border-apex-border px-4 pt-2 pb-5 space-y-3">
+            <div class="relative sm:hidden mb-3">
+                <input type="text" id="mobileSearch" placeholder="Marka veya model ara..." 
+                    class="w-full bg-apex-card border border-apex-border rounded-lg py-2.5 pl-10 pr-4 text-sm text-gray-100 placeholder-gray-500 focus:outline-none focus:border-apex-orange">
+                <svg class="w-4 h-4 text-gray-400 absolute left-3.5 top-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
+                </svg>
+            </div>
+            <a href="#motosikletler" class="block px-3 py-2 rounded-lg hover:bg-apex-card hover:text-apex-orange font-medium">Motosikletler</a>
+            <a href="#karsilastirma" class="block px-3 py-2 rounded-lg hover:bg-apex-card hover:text-apex-orange font-medium">Karşılaştır</a>
+            <a href="#ekipmanlar" class="block px-3 py-2 rounded-lg hover:bg-apex-card hover:text-apex-orange font-medium">F/P Ekipmanlar</a>
+        </div>
+    </header>
+
+    <!-- 2. HERO BÖLÜMÜ -->
+    <section class="relative pt-32 pb-20 lg:pt-44 lg:pb-28 carbon-bg overflow-hidden border-b border-apex-border">
+        <div class="absolute top-1/4 -right-24 w-96 h-96 bg-apex-orange/15 rounded-full blur-[130px] pointer-events-none"></div>
+        <div class="absolute -bottom-20 -left-20 w-80 h-80 bg-apex-red/15 rounded-full blur-[120px] pointer-events-none"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="grid lg:grid-cols-12 gap-12 items-center">
+                <div class="lg:col-span-7 space-y-6">
+                    <div class="inline-flex items-center space-x-2 px-3.5 py-1.5 rounded-full bg-apex-card/90 border border-apex-orange/40 text-apex-orange text-xs font-semibold uppercase tracking-widest">
+                        <span class="w-2 h-2 rounded-full bg-apex-orange animate-pulse"></span>
+                        <span>2026 Türkiye & Küresel Motosiklet Rehberi</span>
+                    </div>
+
+                    <h1 class="font-display font-bold text-5xl sm:text-6xl lg:text-7xl leading-[1.03] tracking-tight text-white">
+                        Sınırları Zorlayan <span class="text-transparent bg-clip-text bg-gradient-to-r from-apex-orange to-apex-red text-glow">Güç</span>,<br>
+                        Akılcı Ekipman.
+                    </h1>
+
+                    <p class="text-gray-400 text-base sm:text-lg max-w-2xl leading-relaxed">
+                        Scooter'dan Naked ve Racing (Supersport) makinelerine kadar en popüler 16 modeli; motor hacmi, beygir, tork, Türkiye ehliyet sınıfı ve en çok tercih edildiği ülkelerle inceleyin. Bütçenize en uygun fiyat/performans ekipmanlarını karşılaştırın.
+                    </p>
+
+                    <div class="flex flex-wrap gap-4 pt-2">
+                        <a href="#motosikletler" class="inline-flex items-center justify-center px-7 py-3.5 rounded-xl bg-gradient-to-r from-apex-orange to-apex-red text-white font-semibold shadow-lg shadow-apex-orange/30 hover:brightness-110 transition-all">
+                            Kataloğu İncele
+                            <svg class="w-5 h-5 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7l5 5m0 0l-5 5m5-5H6"/>
+                            </svg>
+                        </a>
+                        <a href="#ekipmanlar" class="inline-flex items-center justify-center px-7 py-3.5 rounded-xl bg-apex-card border border-apex-border hover:border-apex-orange text-gray-200 font-semibold transition-all">
+                            F/P Ekipman Rehberi
+                        </a>
+                    </div>
+
+                    <!-- İstatistik Rozetleri -->
+                    <div class="grid grid-cols-3 gap-4 pt-8 border-t border-apex-border/80 max-w-lg">
+                        <div class="bg-apex-dark/60 border border-apex-border rounded-xl p-3">
+                            <div class="font-display font-bold text-3xl text-white">16 Model</div>
+                            <div class="text-[11px] text-gray-400 uppercase tracking-wider">Güncel Katalog</div>
+                        </div>
+                        <div class="bg-apex-dark/60 border border-apex-border rounded-xl p-3">
+                            <div class="font-display font-bold text-3xl text-apex-orange">3 Kategori</div>
+                            <div class="text-[11px] text-gray-400 uppercase tracking-wider">Scooter / Naked / Racing</div>
+                        </div>
+                        <div class="bg-apex-dark/60 border border-apex-border rounded-xl p-3">
+                            <div class="font-display font-bold text-3xl text-white">F/P Rehberi</div>
+                            <div class="text-[11px] text-gray-400 uppercase tracking-wider">2026 TL Fiyatlı</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Hero Telemetri Kartı -->
+                <div class="lg:col-span-5">
+                    <div class="rounded-2xl bg-gradient-to-br from-apex-card to-apex-black border border-apex-border p-6 shadow-2xl">
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="text-xs font-mono text-gray-400">TELEMETRİ // V4 DESMOSEDICI</span>
+                            <span class="px-2.5 py-0.5 text-[11px] font-bold bg-apex-red/20 text-apex-red border border-apex-red/40 rounded">TRACK SPEC</span>
+                        </div>
+                        <div class="rounded-xl overflow-hidden bg-apex-black border border-apex-border mb-5">
+                            <img src="https://placehold.co/800x500/0f1014/ff5500?text=DUCATI+PANIGALE+V4" 
+                                 onerror="this.src='https://placehold.co/800x500/111216/ffffff?text=SUPERBIKE'" 
+                                 alt="Ducati Panigale V4" class="w-full h-56 sm:h-64 object-cover hover:scale-105 transition-transform duration-700">
+                        </div>
+                        <div class="grid grid-cols-3 gap-3 text-center">
+                            <div class="bg-apex-dark border border-apex-border rounded-xl p-3">
+                                <div class="text-[10px] text-gray-400 uppercase">Hacim</div>
+                                <div class="font-display font-bold text-xl text-white">1103 cc</div>
+                            </div>
+                            <div class="bg-apex-dark border border-apex-border rounded-xl p-3">
+                                <div class="text-[10px] text-gray-400 uppercase">Güç</div>
+                                <div class="font-display font-bold text-xl text-apex-orange">215.5 HP</div>
+                            </div>
+                            <div class="bg-apex-dark border border-apex-border rounded-xl p-3">
+                                <div class="text-[10px] text-gray-400 uppercase">Tork</div>
+                                <div class="font-display font-bold text-xl text-white">123.6 Nm</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 3. MOTOSİKLET KATALOĞU & FİLTRELEME -->
+    <section id="motosikletler" class="py-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+            <div>
+                <span class="text-apex-orange font-semibold text-xs uppercase tracking-[0.2em]">Kapsamlı Veritabanı</span>
+                <h2 class="font-display font-bold text-4xl sm:text-5xl text-white mt-1">Motosiklet Kataloğu</h2>
+                <p class="text-gray-400 mt-2 text-sm sm:text-base">Kategori ve motor hacmine (cc) göre filtreleyin. Motor mimarisi ve ülke kullanım detayları için kartlara tıklayın.</p>
+            </div>
+            <div class="text-sm text-gray-400">
+                Gösterilen: <span id="bikeCount" class="text-white font-bold">16</span> model
+            </div>
+        </div>
+
+        <!-- Filtreleme Paneli -->
+        <div class="bg-apex-card border border-apex-border rounded-2xl p-4 sm:p-5 mb-10 flex flex-col lg:flex-row gap-4 justify-between items-start lg:items-center">
+            <div class="flex flex-wrap gap-2" id="categoryFilters">
+                <button data-category="Tümü" class="cat-btn px-4 py-2 rounded-lg text-sm font-semibold bg-apex-orange text-white transition-all">Tümü</button>
+                <button data-category="Scooter" class="cat-btn px-4 py-2 rounded-lg text-sm font-semibold bg-apex-dark text-gray-300 border border-apex-border hover:border-apex-orange transition-all">Scooter</button>
+                <button data-category="Naked" class="cat-btn px-4 py-2 rounded-lg text-sm font-semibold bg-apex-dark text-gray-300 border border-apex-border hover:border-apex-orange transition-all">Naked</button>
+                <button data-category="Racing" class="cat-btn px-4 py-2 rounded-lg text-sm font-semibold bg-apex-dark text-gray-300 border border-apex-border hover:border-apex-orange transition-all">Racing (Supersport)</button>
+            </div>
+
+            <div class="flex items-center space-x-3 w-full lg:w-auto">
+                <label for="ccFilter" class="text-xs font-semibold uppercase tracking-wider text-gray-400 whitespace-nowrap">Motor Hacmi:</label>
+                <select id="ccFilter" class="w-full lg:w-52 bg-apex-dark border border-apex-border text-gray-100 text-sm rounded-lg px-3.5 py-2.5 focus:outline-none focus:border-apex-orange">
+                    <option value="all">Tümü (125 - 1103cc)</option>
+                    <option value="125-300">125 - 300cc</option>
+                    <option value="300-700">300 - 700cc</option>
+                    <option value="700+">700cc+</option>
+                </select>
+            </div>
+        </div>
+
+        <!-- Motosiklet Kartları -->
+        <div id="bikeGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+    </section>
+
+    <!-- 4. GÖRSEL BARLI TEKNİK KARŞILAŞTIRMA ARACI -->
+    <section id="karsilastirma" class="py-20 bg-apex-dark border-y border-apex-border">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="mb-10">
+                <span class="text-apex-orange font-semibold text-xs uppercase tracking-[0.2em]">Yan Yana Analiz</span>
+                <h2 class="font-display font-bold text-4xl sm:text-5xl text-white mt-1">Görsel Teknik Karşılaştırma</h2>
+                <p class="text-gray-400 mt-2 text-sm sm:text-base">İki motosikleti seçerek motor hacmi (cc), beygir gücü (HP) ve tork (Nm) değerlerini animasyonlu barlarla kıyaslayın.</p>
+            </div>
+
+            <div class="bg-apex-card border border-apex-border rounded-2xl p-6 sm:p-8">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
+                    <div>
+                        <label for="compareBike1" class="block text-xs font-semibold uppercase tracking-wider text-gray-400 mb-2">1. Motosikleti Seçin</label>
+                        <select id="compareBike1" class="w-full bg-apex-dark border border-apex-border text-white rounded-xl px-4 py-3 text-sm font-medium focus:outline-none focus:border-apex-orange"></select>
+                    </div>
+                    <div>
+                        <label for="compareBike2" class="block text-xs font-semibold uppercase tracking-wider text-gray-400 mb-2">2. Motosikleti Seçin</label>
+                        <select id="compareBike2" class="w-full bg-apex-dark border border-apex-border text-white rounded-xl px-4 py-3 text-sm font-medium focus:outline-none focus:border-apex-orange"></select>
+                    </div>
+                </div>
+
+                <div id="comparisonResult" class="overflow-x-auto"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 5. FİYAT / PERFORMANS (F/P) EKİPMANLAR BÖLÜMÜ -->
+    <section id="ekipmanlar" class="py-20 carbon-bg">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="mb-8">
+                <span class="text-apex-orange font-semibold text-xs uppercase tracking-[0.2em]">2026 Türkiye Piyasa Analizi</span>
+                <h2 class="font-display font-bold text-4xl sm:text-5xl text-white mt-1">F/P Motosiklet Ekipmanları</h2>
+                <p class="text-gray-400 mt-2 text-sm sm:text-base">Güvenlik sertifikaları (ECE 22.06, CE Level 2, EN 13594), yaklaşık TL fiyatları ve 10 üzerinden F/P puanlaması.</p>
+            </div>
+
+            <!-- Segment Filtreleri -->
+            <div class="flex flex-wrap gap-2 mb-8" id="gearFilters">
+                <button data-segment="Tümü" class="gear-btn px-4 py-2 rounded-lg text-sm font-semibold bg-apex-orange text-white transition-all">Tümü</button>
+                <button data-segment="Bütçe Dostu F/P" class="gear-btn px-4 py-2 rounded-lg text-sm font-semibold bg-apex-dark text-gray-300 border border-apex-border hover:border-apex-orange transition-all">Bütçe Dostu F/P</button>
+                <button data-segment="Orta Segment F/P" class="gear-btn px-4 py-2 rounded-lg text-sm font-semibold bg-apex-dark text-gray-300 border border-apex-border hover:border-apex-orange transition-all">Orta Segment F/P</button>
+                <button data-segment="Premium / Pist" class="gear-btn px-4 py-2 rounded-lg text-sm font-semibold bg-apex-dark text-gray-300 border border-apex-border hover:border-apex-orange transition-all">Premium / Pist</button>
+            </div>
+
+            <div id="gearGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+        </div>
+    </section>
+
+    <!-- 6. FOOTER -->
+    <footer class="bg-apex-black border-t border-apex-border py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row items-center justify-between gap-6">
+            <div class="flex items-center space-x-2.5">
+                <div class="w-8 h-8 rounded-lg bg-gradient-to-br from-apex-orange to-apex-red flex items-center justify-center">
+                    <svg class="w-5 h-5 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                        <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/>
+                    </svg>
+                </div>
+                <span class="font-display font-bold text-xl tracking-wider text-white">MOTO<span class="text-apex-orange">APEX</span></span>
+            </div>
+            <p class="text-xs text-gray-400 text-center max-w-lg">
+                © 2026 MOTOAPEX. Tüm ekipman fiyatları yaklaşık 2026 Türkiye piyasa ortalamasıdır; döviz kuru ve satıcıya göre değişiklik gösterebilir.
+            </p>
+            <div class="flex space-x-5 text-xs text-gray-400">
+                <a href="#motosikletler" class="hover:text-apex-orange">Motosikletler</a>
+                <a href="#karsilastirma" class="hover:text-apex-orange">Karşılaştır</a>
+                <a href="#ekipmanlar" class="hover:text-apex-orange">Ekipmanlar</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- DETAYLI MOTOSİKLET MODAL PENCERESİ -->
+    <div id="bikeModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/80 backdrop-blur-sm">
+        <div class="bg-apex-card border border-apex-border rounded-2xl max-w-3xl w-full max-h-[90vh] overflow-y-auto modal-animate shadow-2xl relative">
+            <button id="closeModalBtn" class="absolute top-4 right-4 z-10 w-10 h-10 rounded-full bg-apex-dark/90 border border-apex-border text-gray-300 hover:text-white hover:border-apex-orange flex items-center justify-center transition-colors" aria-label="Kapat">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+                </svg>
+            </button>
+            <div id="modalContent"></div>
+        </div>
+    </div>
+
+    <!-- TOAST BİLDİRİM -->
+    <div id="toast" class="fixed bottom-6 right-6 z-50 hidden bg-apex-card border border-apex-orange text-white px-5 py-3 rounded-xl shadow-2xl text-sm font-medium flex items-center space-x-2">
+        <span class="w-2 h-2 rounded-full bg-apex-orange"></span>
+        <span id="toastMsg">İşlem başarılı.</span>
+    </div>
+
+    <!-- GİZLİ İSTATİSTİKLER & ANALİTİK PANELİ (Yalnızca /istatistikler veya #istatistikler ile açılır) -->
+    <div id="statsPanel" class="hidden fixed inset-0 z-50 bg-apex-black overflow-y-auto carbon-bg">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-8">
+            <!-- Panel Üst Bilgi -->
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-apex-border pb-6">
+                <div>
+                    <div class="inline-flex items-center space-x-2 px-3 py-1 rounded-full bg-apex-card border border-apex-orange/40 text-apex-orange text-xs font-semibold uppercase tracking-widest mb-2">
+                        <span class="w-2 h-2 rounded-full bg-apex-orange"></span>
+                        <span>Gizli Analitik Paneli</span>
+                    </div>
+                    <h1 class="font-display font-bold text-3xl sm:text-4xl text-white">MOTO<span class="text-apex-orange">APEX</span> İstatistikleri</h1>
+                    <p class="text-sm text-gray-400 mt-1">Bu panelde hiçbir sahte/demo veri yoktur. Tüm sayaçlar 0'dan başlar ve yalnızca gerçek tarayıcı etkileşimleriyle artar.</p>
+                </div>
+                <div class="flex flex-wrap items-center gap-3">
+                    <button id="resetStatsBtn" class="px-4 py-2.5 rounded-xl bg-apex-dark border border-apex-red/50 text-apex-red hover:bg-apex-red hover:text-white text-sm font-semibold transition-all">
+                        Verileri Sıfırla
+                    </button>
+                    <button id="backToSiteBtn" class="px-4 py-2.5 rounded-xl bg-gradient-to-r from-apex-orange to-apex-red text-white text-sm font-semibold hover:brightness-110 transition-all">
+                        &larr; Ana Siteye Dön
+                    </button>
+                </div>
+            </div>
+
+            <!-- KPI Kartları -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                <div class="bg-apex-card border border-apex-border rounded-2xl p-5">
+                    <div class="text-xs text-gray-400 uppercase tracking-wider font-semibold">Sayfa Görüntüleme</div>
+                    <div id="statPageViews" class="font-display font-bold text-4xl text-white mt-2">0</div>
+                    <div class="text-[11px] text-gray-500 mt-1">Gerçek açılış sayısı</div>
+                </div>
+                <div class="bg-apex-card border border-apex-border rounded-2xl p-5">
+                    <div class="text-xs text-gray-400 uppercase tracking-wider font-semibold">Motor İnceleme</div>
+                    <div id="statBikeViews" class="font-display font-bold text-4xl text-apex-orange mt-2">0</div>
+                    <div class="text-[11px] text-gray-500 mt-1">Detay modalı açılışı</div>
+                </div>
+                <div class="bg-apex-card border border-apex-border rounded-2xl p-5">
+                    <div class="text-xs text-gray-400 uppercase tracking-wider font-semibold">Karşılaştırma</div>
+                    <div id="statComparisons" class="font-display font-bold text-4xl text-white mt-2">0</div>
+                    <div class="text-[11px] text-gray-500 mt-1">Yapılan kıyaslama</div>
+                </div>
+                <div class="bg-apex-card border border-apex-border rounded-2xl p-5">
+                    <div class="text-xs text-gray-400 uppercase tracking-wider font-semibold">Filtreleme</div>
+                    <div id="statFilters" class="font-display font-bold text-4xl text-white mt-2">0</div>
+                    <div class="text-[11px] text-gray-500 mt-1">Kategori / hacim / ekipman</div>
+                </div>
+            </div>
+
+            <!-- En Çok İncelenen Motosikletler & Canlı Etkinlik Günlüğü -->
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                <div class="bg-apex-card border border-apex-border rounded-2xl p-6">
+                    <h2 class="font-display font-bold text-2xl text-white mb-4">En Çok İncelenen Motosikletler</h2>
+                    <div id="statTopBikes" class="space-y-3">
+                        <p class="text-sm text-gray-400">Henüz kayıtlı veri yok.</p>
+                    </div>
+                </div>
+                <div class="bg-apex-card border border-apex-border rounded-2xl p-6">
+                    <h2 class="font-display font-bold text-2xl text-white mb-4">Canlı Etkinlik Günlüğü</h2>
+                    <div id="statEventLog" class="space-y-2.5 max-h-80 overflow-y-auto pr-1">
+                        <p class="text-sm text-gray-400">Henüz kayıtlı veri yok.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Google Analytics Bilgilendirme Notu -->
+            <div class="bg-apex-dark border border-apex-border rounded-2xl p-5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+                <div class="text-sm text-gray-300 leading-relaxed">
+                    <strong class="text-apex-orange">Google Analytics 4 (GA4) Notu:</strong>
+                    Bu panel tarayıcınızdaki (<code class="text-xs bg-apex-card px-1.5 py-0.5 rounded border border-apex-border">localStorage</code>) gerçek etkileşimleri gösterir. Tüm ziyaretçilerinize ait küresel trafik ve gerçek Google Analytics verileri <strong class="text-white">analytics.google.com</strong> üzerinden görüntülenir.
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // 16 POPÜLER MOTOSİKLET VERİ SETİ
+        const motorcycles = [
+            // SCOOTER (5)
+            {
+                id: 1, brand: "Honda", model: "PCX 125", category: "Scooter",
+                cc: 125, hp: 12.5, torque: 11.8, license: "A1 / B",
+                engineType: "Tek Silindir eSP+ (4 Supap, Sıvı Soğutmalı)",
+                weight: "130 kg", topSpeed: "105 km/h", origin: "Japonya", flag: "🇯🇵",
+                topCountries: ["Türkiye", "Tayland", "İtalya", "Endonezya"],
+                reason: "Düşük yakıt tüketimi, geniş sele altı bagajı ve sorunsuz mekanik yapısıyla şehir içi ulaşım ile kuryelikte dünyanın en çok tercih edilen modellerinden biridir.",
+                image: "https://placehold.co/600x360/16181f/ff5500?text=Honda+PCX+125"
+            },
+            {
+                id: 2, brand: "Yamaha", model: "XMAX 250", category: "Scooter",
+                cc: 249, hp: 22.8, torque: 24.3, license: "A2",
+                engineType: "Tek Silindir Blue Core (4 Supap)",
+                weight: "181 kg", topSpeed: "135 km/h", origin: "Japonya", flag: "🇯🇵",
+                topCountries: ["Türkiye", "Fransa", "İtalya", "Yunanistan"],
+                reason: "Sportif maxi-scooter tasarımı, çift kask alabilen bagajı ve çekiş kontrol sistemi (TCS) ile Türkiye'de en yüksek ikinci el değerine sahip scooter'dır.",
+                image: "https://placehold.co/600x360/16181f/ff5500?text=Yamaha+XMAX+250"
+            },
+            {
+                id: 3, brand: "Honda", model: "Forza 250", category: "Scooter",
+                cc: 249, hp: 23.1, torque: 24.0, license: "A2",
+                engineType: "Tek Silindir eSP+ (Sıvı Soğutmalı)",
+                weight: "186 kg", topSpeed: "138 km/h", origin: "Japonya", flag: "🇯🇵",
+                topCountries: ["Türkiye", "İtalya", "İspanya", "Fransa"],
+                reason: "Elektrikli ayarlanabilir ön camı, anahtarsız çalıştırma ve uzun yol rüzgar korumasıyla konfor odaklı maxi-scooter sınıfının zirvesindedir.",
+                image: "https://placehold.co/600x360/16181f/ff5500?text=Honda+Forza+250"
+            },
+            {
+                id: 4, brand: "Yamaha", model: "TMAX 560", category: "Scooter",
+                cc: 562, hp: 47.6, torque: 55.7, license: "A2 / A",
+                engineType: "Paralel 2 Silindir DOHC",
+                weight: "218 kg", topSpeed: "180 km/h", origin: "Japonya", flag: "🇯🇵",
+                topCountries: ["Fransa", "İtalya", "Türkiye", "İspanya"],
+                reason: "Alüminyum şasisi, ters ön maşaları ve çift silindirli güçlü motoruyla spor motosiklet sürüş hissini scooter konforuyla birleştirir.",
+                image: "https://placehold.co/600x360/16181f/ff5500?text=Yamaha+TMAX+560"
+            },
+            {
+                id: 5, brand: "Vespa", model: "GTS 300", category: "Scooter",
+                cc: 278, hp: 23.8, torque: 26.0, license: "A2",
+                engineType: "Tek Silindir HPE (4 Supap)",
+                weight: "163 kg", topSpeed: "128 km/h", origin: "İtalya", flag: "🇮🇹",
+                topCountries: ["İtalya", "İngiltere", "Almanya", "Türkiye"],
+                reason: "Çelik monokok gövdesi ve zamansız İtalyan tasarımıyla prestij, şehir içi çeviklik ve ikonik tarz arayanların bir numaralı seçimidir.",
+                image: "https://placehold.co/600x360/16181f/ff5500?text=Vespa+GTS+300"
+            },
+            // NAKED (6)
+            {
+                id: 6, brand: "Bajaj", model: "Pulsar NS 200", category: "Naked",
+                cc: 199.5, hp: 24.5, torque: 18.7, license: "A2",
+                engineType: "Tek Silindir DTS-i (3 Bujili)",
+                weight: "158 kg", topSpeed: "136 km/h", origin: "Hindistan", flag: "🇮🇳",
+                topCountries: ["Hindistan", "Türkiye", "Kolombiya", "Meksika"],
+                reason: "Uygun bakım maliyeti, yaygın yedek parça ağı ve 200cc sınıfındaki yüksek devir performansıyla Türkiye'de başlangıç ve günlük sürüşün F/P kralıdır.",
+                image: "https://placehold.co/600x360/16181f/ff5500?text=Bajaj+Pulsar+NS200"
+            },
+            {
+                id: 7, brand: "CFMOTO", model: "250NK", category: "Naked",
+                cc: 249, hp: 27.5, torque: 22.0, license: "A2",
+                engineType: "Tek Silindir DOHC (Sıvı Soğutmalı)",
+                weight: "151 kg", topSpeed: "140 km/h", origin: "Çin", flag: "🇨🇳",
+                topCountries: ["Türkiye", "Çin", "İspanya", "Arjantin"],
+                reason: "Agresif Kiska tasarımı, renkli TFT ekranı, kaydırmalı debriyaj ve erişilebilir fiyatıyla genç sürücülerin en popüler A2 naked modellerindendir.",
+                image: "https://placehold.co/600x360/16181f/ff5500?text=CFMOTO+250NK"
+            },
+            {
+                id: 8, brand: "Yamaha", model: "MT-25", category: "Naked",
+                cc: 249, hp: 35.5, torque: 22.6, license: "A2",
+                engineType: "Paralel 2 Silindir DOHC",
+                weight: "169 kg", topSpeed: "175 km/h", origin: "Japonya", flag: "🇯🇵",
+                topCountries: ["Türkiye", "Endonezya", "Japonya", "Avrupa"],
+                reason: "250cc sınıfında çift silindirli yüksek devirli motoru, hafif şasisi ve 'Dark Side of Japan' çizgileriyle rakipsiz bir performans sunar.",
+                image: "https://placehold.co/600x360/16181f/ff5500?text=Yamaha+MT-25"
+            },
+            {
+                id: 9, brand: "KTM", model: "390 Duke", category: "Naked",
+                cc: 398.7, hp: 45.0, torque: 39.0, license: "A2",
+                engineType: "Tek Silindir LC4c DOHC",
+                weight: "165 kg", topSpeed: "170 km/h", origin: "Avusturya", flag: "🇦🇹",
+                topCountries: ["Avusturya", "Almanya", "Türkiye", "Hindistan"],
+                reason: "Viraj ABS'si, çekiş kontrolü, WP Apex süspansiyonları ve torklu karakteriyle 'Viraj Roketi' olarak adlandırılan saf eğlence makinesidir.",
+                image: "https://placehold.co/600x360/16181f/ff5500?text=KTM+390+Duke"
+            },
+            {
+                id: 10, brand: "Yamaha", model: "MT-07", category: "Naked",
+                cc: 689, hp: 73.4, torque: 67.0, license: "A",
+                engineType: "Paralel 2 Silindir (CP2)",
+                weight: "184 kg", topSpeed: "215 km/h", origin: "Japonya", flag: "🇯🇵",
+                topCountries: ["Türkiye", "Fransa", "İngiltere", "Japonya"],
+                reason: "Alt devirlerde anında tepki veren CP2 motoru ve hafifliğiyle hem şehir içinde hem virajlı dağ yollarında Avrupa'nın en çok satan naked modelidir.",
+                image: "https://placehold.co/600x360/16181f/ff5500?text=Yamaha+MT-07"
+            },
+            {
+                id: 11, brand: "Kawasaki", model: "Z900", category: "Naked",
+                cc: 948, hp: 125.0, torque: 98.6, license: "A",
+                engineType: "Sıralı 4 Silindir DOHC",
+                weight: "212 kg", topSpeed: "245 km/h", origin: "Japonya", flag: "🇯🇵",
+                topCountries: ["Almanya", "İspanya", "Türkiye", "İngiltere"],
+                reason: "Sıralı 4 silindirin pürüzsüz ivmelenmesi, kaslı 'Sugomi' tasarımı ve yüksek tork-fiyat oranıyla süper naked sınıfının en mantıklı tercihlerinden biridir.",
+                image: "https://placehold.co/600x360/16181f/ff5500?text=Kawasaki+Z900"
+            },
+            // RACING / SUPERSPORT (5)
+            {
+                id: 12, brand: "Yamaha", model: "YZF-R25", category: "Racing",
+                cc: 249, hp: 35.5, torque: 22.6, license: "A2",
+                engineType: "Paralel 2 Silindir DOHC",
+                weight: "169 kg", topSpeed: "182 km/h", origin: "Japonya", flag: "🇯🇵",
+                topCountries: ["Türkiye", "Endonezya", "Japonya", "Tayland"],
+                reason: "M1 yarış motosikletinden esinlenen aerodinamik grenajları ve çift silindirli yüksek devirli motoruyla A2 supersport sınıfının Türkiye efsanesidir.",
+                image: "https://placehold.co/600x360/16181f/ff5500?text=Yamaha+YZF-R25"
+            },
+            {
+                id: 13, brand: "CFMOTO", model: "450SR", category: "Racing",
+                cc: 449.5, hp: 47.0, torque: 39.0, license: "A2",
+                engineType: "Paralel 2 Silindir (270° Krank)",
+                weight: "168 kg", topSpeed: "190 km/h", origin: "Çin", flag: "🇨🇳",
+                topCountries: ["Türkiye", "Çin", "İspanya", "İtalya"],
+                reason: "270 derece krank açısıyla V-Twin benzeri sportif ses, Brembo frenler ve kanatçıklı gövdesiyle fiyat/performans supersport segmentini domine eder.",
+                image: "https://placehold.co/600x360/16181f/ff5500?text=CFMOTO+450SR"
+            },
+            {
+                id: 14, brand: "Honda", model: "CBR650R", category: "Racing",
+                cc: 649, hp: 95.0, torque: 63.0, license: "A",
+                engineType: "Sıralı 4 Silindir DOHC",
+                weight: "208 kg", topSpeed: "235 km/h", origin: "Japonya", flag: "🇯🇵",
+                topCountries: ["Türkiye", "İngiltere", "Japonya", "Avrupa"],
+                reason: "Aşırı yorucu olmayan ergonomisi ve eşsiz sıralı 4 silindir sesiyle günlük kullanıma en uygun orta sınıf supersport modellerinden biridir.",
+                image: "https://placehold.co/600x360/16181f/ff5500?text=Honda+CBR650R"
+            },
+            {
+                id: 15, brand: "Yamaha", model: "YZF-R1", category: "Racing",
+                cc: 998, hp: 200.0, torque: 113.3, license: "A",
+                engineType: "Sıralı 4 Silindir (Crossplane)",
+                weight: "201 kg", topSpeed: "299 km/h", origin: "Japonya", flag: "🇯🇵",
+                topCountries: ["Japonya", "ABD", "İngiltere", "Türkiye"],
+                reason: "Crossplane krank mili sayesinde arka tekerleğe doğrusal tork aktarımı sunan, MotoGP DNA'sına sahip safkan pist efsanesidir.",
+                image: "https://placehold.co/600x360/16181f/ff5500?text=Yamaha+YZF-R1"
+            },
+            {
+                id: 16, brand: "Ducati", model: "Panigale V4", category: "Racing",
+                cc: 1103, hp: 215.5, torque: 123.6, license: "A",
+                engineType: "V4 (90° Desmosedici Stradale)",
+                weight: "195.5 kg", topSpeed: "305+ km/h", origin: "İtalya", flag: "🇮🇹",
+                topCountries: ["İtalya", "ABD", "Almanya", "Türkiye"],
+                reason: "Desmodromik supap sistemi, ileri elektronik yarış destekleri ve benzersiz İtalyan mühendisliğiyle superbike dünyasının zirve noktasıdır.",
+                image: "https://placehold.co/600x360/16181f/ff5500?text=Ducati+Panigale+V4"
+            }
+        ];
+
+        // 2026 FİYAT / PERFORMANS EKİPMAN VERİ SETİ (9 Ürün)
+        const gears = [
+            // Bütçe Dostu F/P
+            {
+                name: "LS2 Airflow / Rapid II Kask",
+                category: "Kask (Kapalı / Açık)",
+                segment: "Bütçe Dostu F/P",
+                cert: "ECE 22.06",
+                price: "~3.500 - 4.500 TL",
+                fpScore: 9.2,
+                whyBuy: "Giriş seviyesinde en güncel ECE 22.06 güvenlik sertifikasına ulaşmanın en ekonomik ve güvenli yolu.",
+                icon: `<path d="M12 2a9 9 0 0 0-9 9v5a3 3 0 0 0 3 3h2l2-3h4l2 3h2a3 3 0 0 0 3-3v-5a9 9 0 0 0-9-9z"/><path d="M7 11h10"/>`
+            },
+            {
+                name: "Assa Moto / Scoyco Korumalı Eldiven",
+                category: "Eldiven",
+                segment: "Bütçe Dostu F/P",
+                cert: "EN 13594",
+                price: "~650 - 1.750 TL",
+                fpScore: 8.8,
+                whyBuy: "Eklem korumaları, dokunmatik ekran uyumlu parmak uçları ve şehir içi sürüşe uygun esnek yapısıyla yüksek F/P sunar.",
+                icon: `<path d="M18 11V6a2 2 0 0 0-4 0v5M14 10V4a2 2 0 0 0-4 0v6M10 10.5V6a2 2 0 0 0-4 0v8a6 6 0 0 0 12 0v-3"/>`
+            },
+            {
+                name: "Venom Raptor / Tourex 4 Mevsim Mont",
+                category: "Mont",
+                segment: "Bütçe Dostu F/P",
+                cert: "CE Level 1/2",
+                price: "~5.600 - 6.700 TL",
+                fpScore: 9.0,
+                whyBuy: "Çıkarılabilir termal astarı ve su geçirmez membranıyla tek bütçeyle tüm yıl boyunca koruma ve konfor sağlar.",
+                icon: `<path d="M12 2l4 4v5l3 9h-4l-3-7-3 7H5l3-9V6l4-4z"/>`
+            },
+            // Orta Segment F/P
+            {
+                name: "HJC / MT Revenge 2 Kask",
+                category: "Kask",
+                segment: "Orta Segment F/P",
+                cert: "ECE 22.06",
+                price: "~6.500 - 9.500 TL",
+                fpScore: 9.5,
+                whyBuy: "Rüzgar tünelinde test edilmiş aerodinamik kabuk, SHARP yıldızlı darbe emilimi ve sınıfının lideri F/P dengesi.",
+                icon: `<path d="M12 2a9 9 0 0 0-9 9v5a3 3 0 0 0 3 3h2l2-3h4l2 3h2a3 3 0 0 0 3-3v-5a9 9 0 0 0-9-9z"/><path d="M7 11h10"/>`
+            },
+            {
+                name: "Vexo / Richa Kışlık Su Geçirmez Eldiven",
+                category: "Eldiven",
+                segment: "Orta Segment F/P",
+                cert: "CE / EN 13594",
+                price: "~1.750 - 6.500 TL",
+                fpScore: 8.7,
+                whyBuy: "Soğuk ve yağışlı kış sürüşlerinde ısı yalıtımı, uzun bilek koruması ve yüksek su geçirmezlik performansı sunar.",
+                icon: `<path d="M18 11V6a2 2 0 0 0-4 0v5M14 10V4a2 2 0 0 0-4 0v6M10 10.5V6a2 2 0 0 0-4 0v8a6 6 0 0 0 12 0v-3"/>`
+            },
+            {
+                name: "Touring / Urban Korumalı Motosiklet Botu",
+                category: "Bot",
+                segment: "Orta Segment F/P",
+                cert: "CE Level 2",
+                price: "~4.500 - 8.500 TL",
+                fpScore: 8.6,
+                whyBuy: "Bilek burkulma koruması, güçlendirilmiş burun-topuk yapısı ve vites pedi desteğiyle uzun ömürlü sürüş güvenliği.",
+                icon: `<path d="M7 2v12l-3 3v3h16v-3l-5-3V2H7z"/>`
+            },
+            // Premium / Pist
+            {
+                name: "Nolan X-804 RS Ultra Carbon",
+                category: "Kask (Pist)",
+                segment: "Premium / Pist",
+                cert: "ECE 22.06 / FIM",
+                price: "~42.990 TL",
+                fpScore: 8.9,
+                whyBuy: "Ultra hafif karbon fiber kabuk, geniş yarış vizörü ve yüksek hız stabilitesiyle profesyonel pist standartları.",
+                icon: `<path d="M12 2a9 9 0 0 0-9 9v5a3 3 0 0 0 3 3h2l2-3h4l2 3h2a3 3 0 0 0 3-3v-5a9 9 0 0 0-9-9z"/><path d="M7 11h10"/>`
+            },
+            {
+                name: "Schuberth S3 Kapalı Kask",
+                category: "Kask (Sport-Touring)",
+                segment: "Premium / Pist",
+                cert: "ECE 22.06",
+                price: "~40.500 TL",
+                fpScore: 9.0,
+                whyBuy: "Sınıfının en sessiz akustik yalıtımı, entegre intercom hazırlığı ve Alman mühendisliğiyle uzun yol konforunun zirvesi.",
+                icon: `<path d="M12 2a9 9 0 0 0-9 9v5a3 3 0 0 0 3 3h2l2-3h4l2 3h2a3 3 0 0 0 3-3v-5a9 9 0 0 0-9-9z"/><path d="M7 11h10"/>`
+            },
+            {
+                name: "Rukka / Gore-Tex Kışlık Mont & Eldiven",
+                category: "Mont & Eldiven",
+                segment: "Premium / Pist",
+                cert: "CE Level 2 / Gore-Tex",
+                price: "~10.900 TL+",
+                fpScore: 8.4,
+                whyBuy: "En zorlu hava koşullarında tam su geçirmezlik, nefes alabilirlik ve aşınmaya karşı maksimum koruma sağlayan ömürlük yatırım.",
+                icon: `<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>`
+            }
+        ];
+
+        // STATE
+        let currentCategory = "Tümü";
+        let currentCC = "all";
+        let currentGearSegment = "Tümü";
+        let searchQuery = "";
+
+        // DOM REFERANSLARI
+        const bikeGrid = document.getElementById("bikeGrid");
+        const bikeCount = document.getElementById("bikeCount");
+        const gearGrid = document.getElementById("gearGrid");
+        const catBtns = document.querySelectorAll(".cat-btn");
+        const gearBtns = document.querySelectorAll(".gear-btn");
+        const ccFilter = document.getElementById("ccFilter");
+        const globalSearch = document.getElementById("globalSearch");
+        const mobileSearch = document.getElementById("mobileSearch");
+        const bikeModal = document.getElementById("bikeModal");
+        const modalContent = document.getElementById("modalContent");
+        const closeModalBtn = document.getElementById("closeModalBtn");
+        const compareBike1 = document.getElementById("compareBike1");
+        const compareBike2 = document.getElementById("compareBike2");
+        const comparisonResult = document.getElementById("comparisonResult");
+        const mobileMenuBtn = document.getElementById("mobileMenuBtn");
+        const mobileMenu = document.getElementById("mobileMenu");
+        const statsPanel = document.getElementById("statsPanel");
+        const resetStatsBtn = document.getElementById("resetStatsBtn");
+        const backToSiteBtn = document.getElementById("backToSiteBtn");
+
+        // ANALİTİK & İSTATİSTİK YÖNETİMİ (Hiçbir sahte/örnek veri yok, tüm sayaçlar 0'dan başlar)
+        const STATS_KEY = "motoapex_real_stats_v1";
+
+        function getEmptyStats() {
+            return {
+                pageViews: 0,
+                bikeViews: 0,
+                comparisons: 0,
+                filters: 0,
+                bikeViewCounts: {},
+                eventLog: []
+            };
+        }
+
+        function loadStats() {
+            try {
+                const raw = localStorage.getItem(STATS_KEY);
+                if (!raw) return getEmptyStats();
+                const parsed = JSON.parse(raw);
+                return {
+                    pageViews: Number(parsed.pageViews) || 0,
+                    bikeViews: Number(parsed.bikeViews) || 0,
+                    comparisons: Number(parsed.comparisons) || 0,
+                    filters: Number(parsed.filters) || 0,
+                    bikeViewCounts: parsed.bikeViewCounts && typeof parsed.bikeViewCounts === "object" ? parsed.bikeViewCounts : {},
+                    eventLog: Array.isArray(parsed.eventLog) ? parsed.eventLog : []
+                };
+            } catch (e) {
+                return getEmptyStats();
+            }
+        }
+
+        function saveStats(stats) {
+            try {
+                localStorage.setItem(STATS_KEY, JSON.stringify(stats));
+            } catch (e) {}
+        }
+
+        function trackEvent(eventName, label) {
+            const stats = loadStats();
+            if (eventName === "page_view") {
+                stats.pageViews += 1;
+            } else if (eventName === "view_motorcycle") {
+                stats.bikeViews += 1;
+                if (label) {
+                    stats.bikeViewCounts[label] = (stats.bikeViewCounts[label] || 0) + 1;
+                }
+            } else if (eventName === "compare_motorcycles") {
+                stats.comparisons += 1;
+            } else if (eventName === "filter_bikes" || eventName === "filter_gear") {
+                stats.filters += 1;
+            }
+
+            const now = new Date();
+            const timeStr = now.toLocaleTimeString("tr-TR", { hour: "2-digit", minute: "2-digit", second: "2-digit" });
+            stats.eventLog.unshift({ time: timeStr, event: eventName, label: label || "-" });
+            if (stats.eventLog.length > 30) stats.eventLog.pop();
+            saveStats(stats);
+
+            if (typeof gtag === "function") {
+                gtag("event", eventName, { event_label: label || "" });
+            }
+        }
+
+        function renderStatsPanel() {
+            const stats = loadStats();
+            document.getElementById("statPageViews").textContent = stats.pageViews;
+            document.getElementById("statBikeViews").textContent = stats.bikeViews;
+            document.getElementById("statComparisons").textContent = stats.comparisons;
+            document.getElementById("statFilters").textContent = stats.filters;
+
+            const topBikesEl = document.getElementById("statTopBikes");
+            const entries = Object.entries(stats.bikeViewCounts).sort((a, b) => b[1] - a[1]);
+            if (entries.length === 0) {
+                topBikesEl.innerHTML = `<p class="text-sm text-gray-400">Henüz kayıtlı veri yok.</p>`;
+            } else {
+                const maxVal = entries[0][1];
+                topBikesEl.innerHTML = entries.map(([name, count]) => `
+                    <div class="space-y-1">
+                        <div class="flex justify-between text-sm">
+                            <span class="text-gray-200 font-medium">${name}</span>
+                            <span class="text-apex-orange font-bold">${count}</span>
+                        </div>
+                        <div class="w-full h-2 bg-apex-dark rounded-full overflow-hidden border border-apex-border">
+                            <div class="h-full bg-gradient-to-r from-apex-orange to-apex-red rounded-full" style="width: ${(count / maxVal) * 100}%"></div>
+                        </div>
+                    </div>
+                `).join("");
+            }
+
+            const eventLogEl = document.getElementById("statEventLog");
+            if (stats.eventLog.length === 0) {
+                eventLogEl.innerHTML = `<p class="text-sm text-gray-400">Henüz kayıtlı veri yok.</p>`;
+            } else {
+                eventLogEl.innerHTML = stats.eventLog.map(item => `
+                    <div class="flex items-center justify-between bg-apex-dark border border-apex-border rounded-xl px-3.5 py-2.5 text-xs">
+                        <div class="truncate pr-3">
+                            <span class="text-apex-orange font-mono font-semibold">${item.event}</span>
+                            <span class="text-gray-300 ml-2">${item.label}</span>
+                        </div>
+                        <span class="text-gray-500 font-mono whitespace-nowrap">${item.time}</span>
+                    </div>
+                `).join("");
+            }
+        }
+
+        function checkStatsRoute() {
+            const path = window.location.pathname.toLowerCase();
+            const hash = window.location.hash.toLowerCase();
+            const isStatsPage = path === "/istatistikler" || path.endsWith("/istatistikler") || path.endsWith("/istatistikler/") || hash === "#istatistikler";
+
+            if (isStatsPage) {
+                statsPanel.classList.remove("hidden");
+                document.body.style.overflow = "hidden";
+                renderStatsPanel();
+            } else {
+                statsPanel.classList.add("hidden");
+                document.body.style.overflow = "";
+            }
+        }
+
+        function saveStatsData(data) {
+            try {
+                localStorage.setItem(STATS_KEY, JSON.stringify(data));
+            } catch (e) {}
+        }
+
+        function trackEvent(eventName, params = {}, label = "") {
+            // 1. Gerçek GA4'e gönder
+            if (typeof gtag === "function") {
+                gtag("event", eventName, params);
+            }
+
+            // 2. Yerel istatistik paneline kaydet
+            const data = getStatsData();
+            const now = new Date();
+            const timeStr = now.toLocaleTimeString("tr-TR", { hour: "2-digit", minute: "2-digit", second: "2-digit" });
+
+            if (eventName === "page_view") {
+                data.pageViews += 1;
+            } else if (eventName === "view_motorcycle") {
+                data.bikeViews += 1;
+                if (params.category && data.categories[params.category] !== undefined) {
+                    data.categories[params.category] += 1;
+                }
+                if (params.bike_name) {
+                    data.bikes[params.bike_name] = (data.bikes[params.bike_name] || 0) + 1;
+                }
+            } else if (eventName === "compare_motorcycles") {
+                data.comparisons += 1;
+            }
+
+            data.events.unshift({
+                type: eventName,
+                label: label || eventName,
+                time: timeStr
+            });
+            data.events = data.events.slice(0, 25);
+            saveStatsData(data);
+        }
+
+        function isStatsRoute() {
+            const path = window.location.pathname.replace(/\/+$/, "");
+            return path.endsWith("/istatistikler") || window.location.hash === "#istatistikler";
+        }
+
+        function renderStatsDashboard() {
+            const data = getStatsData();
+            document.getElementById("kpiVisitors").textContent = data.visitors.toLocaleString("tr-TR");
+            document.getElementById("kpiPageViews").textContent = data.pageViews.toLocaleString("tr-TR");
+            document.getElementById("kpiBikeViews").textContent = data.bikeViews.toLocaleString("tr-TR");
+            document.getElementById("kpiComparisons").textContent = data.comparisons.toLocaleString("tr-TR");
+
+            // Kategori Barları
+            const totalCat = Object.values(data.categories).reduce((a, b) => a + b, 0) || 1;
+            document.getElementById("statsCategoryBars").innerHTML = Object.entries(data.categories)
+                .sort((a, b) => b[1] - a[1])
+                .map(([cat, count]) => {
+                    const pct = Math.round((count / totalCat) * 100);
+                    return `
+                        <div>
+                            <div class="flex justify-between text-xs font-semibold mb-1.5">
+                                <span class="text-white">${cat}</span>
+                                <span class="text-apex-orange">${count} görüntüleme (${pct}%)</span>
+                            </div>
+                            <div class="w-full h-3 bg-apex-dark rounded-full overflow-hidden border border-apex-border">
+                                <div class="h-full bg-gradient-to-r from-apex-orange to-apex-red rounded-full transition-all duration-500" style="width: ${pct}%"></div>
+                            </div>
+                        </div>
+                    `;
+                }).join("");
+
+            // En Popüler 5 Motosiklet
+            const topBikes = Object.entries(data.bikes).sort((a, b) => b[1] - a[1]).slice(0, 5);
+            const maxBikeCount = topBikes[0] ? topBikes[0][1] : 1;
+            document.getElementById("statsTopBikes").innerHTML = topBikes.map(([name, count], idx) => `
+                <div class="flex items-center justify-between gap-3 bg-apex-dark border border-apex-border rounded-xl px-4 py-2.5">
+                    <div class="flex items-center space-x-3 min-w-0">
+                        <span class="w-6 h-6 rounded-md bg-apex-orange/15 text-apex-orange text-xs font-bold flex items-center justify-center shrink-0">${idx + 1}</span>
+                        <span class="text-sm font-medium text-white truncate">${name}</span>
+                    </div>
+                    <div class="flex items-center space-x-3 shrink-0">
+                        <div class="w-20 h-2 bg-apex-card rounded-full overflow-hidden hidden sm:block">
+                            <div class="h-full bg-apex-orange rounded-full" style="width: ${(count / maxBikeCount) * 100}%"></div>
+                        </div>
+                        <span class="font-display font-bold text-base text-apex-orange">${count}</span>
+                    </div>
+                </div>
+            `).join("");
+
+            // Son Etkileşim Kayıtları
+            document.getElementById("statsEventLog").innerHTML = data.events.map(ev => `
+                <div class="flex items-center justify-between bg-apex-dark border border-apex-border/70 rounded-xl px-3.5 py-2.5 text-xs">
+                    <div class="flex items-center space-x-2.5 min-w-0">
+                        <span class="px-2 py-0.5 rounded bg-apex-orange/15 text-apex-orange font-mono text-[10px] shrink-0">${ev.type}</span>
+                        <span class="text-gray-200 truncate">${ev.label}</span>
+                    </div>
+                    <span class="text-gray-500 font-mono shrink-0 ml-2">${ev.time}</span>
+                </div>
+            `).join("");
+        }
+
+        function applyRouteView() {
+            const mainElements = document.querySelectorAll("header, section, footer, #bikeModal, #toast");
+            if (isStatsRoute()) {
+                mainElements.forEach(el => el.classList.add("hidden"));
+                statsDashboard.classList.remove("hidden");
+                renderStatsDashboard();
+            } else {
+                statsDashboard.classList.add("hidden");
+                document.querySelectorAll("header, section, footer").forEach(el => el.classList.remove("hidden"));
+            }
+        }
+
+        function exitStatsRoute() {
+            if (window.location.hash === "#istatistikler") {
+                window.location.hash = "";
+            } else {
+                window.history.pushState({}, "", window.location.pathname.replace(/\/istatistikler\/?$/, "/") || "/");
+            }
+            applyRouteView();
+        }
+
+        function resetLocalStats() {
+            localStorage.removeItem(STATS_KEY);
+            renderStatsDashboard();
+            showToast("Yerel istatistikler varsayılana sıfırlandı.");
+        }
+
+        function showToast(msg) {
+            const toast = document.getElementById("toast");
+            document.getElementById("toastMsg").textContent = msg;
+            toast.classList.remove("hidden");
+            setTimeout(() => toast.classList.add("hidden"), 2500);
+        }
+
+        function renderBikes() {
+            const filtered = motorcycles.filter(bike => {
+                const matchCat = currentCategory === "Tümü" || bike.category === currentCategory;
+                let matchCC = true;
+                if (currentCC === "125-300") matchCC = bike.cc >= 120 && bike.cc <= 300;
+                else if (currentCC === "300-700") matchCC = bike.cc > 300 && bike.cc <= 700;
+                else if (currentCC === "700+") matchCC = bike.cc > 700;
+
+                const q = searchQuery.toLowerCase();
+                const matchSearch = !q ||
+                    bike.model.toLowerCase().includes(q) ||
+                    bike.brand.toLowerCase().includes(q) ||
+                    bike.origin.toLowerCase().includes(q) ||
+                    bike.cc.toString().includes(q);
+
+                return matchCat && matchCC && matchSearch;
+            });
+
+            bikeCount.textContent = filtered.length;
+
+            if (filtered.length === 0) {
+                bikeGrid.innerHTML = `
+                    <div class="col-span-full text-center py-16 bg-apex-card border border-apex-border rounded-2xl">
+                        <p class="text-gray-400 text-lg">Arama kriterlerinize uygun motosiklet bulunamadı.</p>
+                        <button onclick="resetFilters()" class="mt-4 px-5 py-2 rounded-lg bg-apex-orange text-white text-sm font-semibold">Filtreleri Temizle</button>
+                    </div>
+                `;
+                return;
+            }
+
+            bikeGrid.innerHTML = filtered.map(bike => `
+                <article onclick="openBikeModal(${bike.id})" class="cursor-pointer bg-apex-card border border-apex-border rounded-2xl overflow-hidden card-hover flex flex-col justify-between group">
+                    <div>
+                        <div class="relative h-48 overflow-hidden bg-apex-black">
+                            <img src="${bike.image}" 
+                                 onerror="this.src='https://placehold.co/600x360/16181f/ffffff?text=${encodeURIComponent(bike.brand + ' ' + bike.model)}'" 
+                                 alt="${bike.brand} ${bike.model}" 
+                                 class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                            <span class="absolute top-3 left-3 px-2.5 py-1 rounded-md bg-apex-black/85 backdrop-blur-sm border border-apex-border text-[11px] font-bold uppercase tracking-wider text-apex-orange">
+                                ${bike.category}
+                            </span>
+                            <span class="absolute top-3 right-3 px-2.5 py-1 rounded-md bg-apex-black/85 backdrop-blur-sm border border-apex-orange/50 text-[11px] font-bold text-white">
+                                Ehliyet: ${bike.license}
+                            </span>
+                        </div>
+
+                        <div class="p-5">
+                            <div class="flex items-center justify-between text-xs text-gray-400 uppercase tracking-widest font-semibold">
+                                <span>${bike.brand}</span>
+                                <span>${bike.flag} ${bike.origin}</span>
+                            </div>
+                            <h3 class="font-display font-bold text-2xl text-white mt-0.5 group-hover:text-apex-orange transition-colors">${bike.model}</h3>
+
+                            <div class="grid grid-cols-3 gap-2 mt-4 text-center">
+                                <div class="bg-apex-dark border border-apex-border rounded-lg py-2 px-1">
+                                    <div class="text-[10px] text-gray-500 uppercase">Hacim</div>
+                                    <div class="font-display font-bold text-base text-white">${bike.cc} <span class="text-[10px] font-normal text-gray-400">cc</span></div>
+                                </div>
+                                <div class="bg-apex-dark border border-apex-border rounded-lg py-2 px-1">
+                                    <div class="text-[10px] text-gray-500 uppercase">Güç</div>
+                                    <div class="font-display font-bold text-base text-apex-orange">${bike.hp} <span class="text-[10px] font-normal text-gray-400">HP</span></div>
+                                </div>
+                                <div class="bg-apex-dark border border-apex-border rounded-lg py-2 px-1">
+                                    <div class="text-[10px] text-gray-500 uppercase">Tork</div>
+                                    <div class="font-display font-bold text-base text-white">${bike.torque} <span class="text-[10px] font-normal text-gray-400">Nm</span></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="px-5 pb-5 pt-2.5 border-t border-apex-border/60 flex items-center justify-between text-xs">
+                        <span class="text-gray-400 truncate max-w-[70%]">Popüler: <span class="text-gray-200">${bike.topCountries.slice(0, 3).join(", ")}</span></span>
+                        <span class="text-apex-orange font-semibold group-hover:translate-x-1 transition-transform">Detay &rarr;</span>
+                    </div>
+                </article>
+            `).join("");
+        }
+
+        function resetFilters() {
+            currentCategory = "Tümü";
+            currentCC = "all";
+            searchQuery = "";
+            ccFilter.value = "all";
+            globalSearch.value = "";
+            mobileSearch.value = "";
+            updateCategoryButtons();
+            renderBikes();
+        }
+
+        function updateCategoryButtons() {
+            catBtns.forEach(btn => {
+                btn.className = btn.dataset.category === currentCategory
+                    ? "cat-btn px-4 py-2 rounded-lg text-sm font-semibold bg-apex-orange text-white transition-all"
+                    : "cat-btn px-4 py-2 rounded-lg text-sm font-semibold bg-apex-dark text-gray-300 border border-apex-border hover:border-apex-orange transition-all";
+            });
+        }
+
+        // DETAYLI MODAL PENCERESİ
+        function openBikeModal(id) {
+            const bike = motorcycles.find(b => b.id === id);
+            if (!bike) return;
+            trackEvent("view_motorcycle", `${bike.brand} ${bike.model}`);
+
+            modalContent.innerHTML = `
+                <div class="relative h-56 sm:h-64 bg-apex-black overflow-hidden rounded-t-2xl">
+                    <img src="${bike.image}" alt="${bike.model}" class="w-full h-full object-cover">
+                    <div class="absolute inset-0 bg-gradient-to-t from-apex-card via-apex-card/20 to-transparent"></div>
+                    <div class="absolute bottom-4 left-6 right-6 flex items-end justify-between">
+                        <div>
+                            <span class="px-2.5 py-0.5 rounded bg-apex-orange text-white text-[11px] font-bold uppercase tracking-wider">${bike.category}</span>
+                            <h3 class="font-display font-bold text-3xl sm:text-4xl text-white mt-1">${bike.brand} ${bike.model}</h3>
+                        </div>
+                        <span class="text-3xl" title="${bike.origin}">${bike.flag}</span>
+                    </div>
+                </div>
+
+                <div class="p-6 sm:p-8 space-y-6">
+                    <div class="grid grid-cols-2 sm:grid-cols-3 gap-3">
+                        <div class="bg-apex-dark border border-apex-border rounded-xl p-3.5">
+                            <div class="text-[11px] text-gray-400 uppercase">Motor Mimarisi</div>
+                            <div class="font-semibold text-sm text-white mt-1">${bike.engineType}</div>
+                        </div>
+                        <div class="bg-apex-dark border border-apex-border rounded-xl p-3.5">
+                            <div class="text-[11px] text-gray-400 uppercase">Hacim / Güç / Tork</div>
+                            <div class="font-semibold text-sm text-apex-orange mt-1">${bike.cc} cc • ${bike.hp} HP • ${bike.torque} Nm</div>
+                        </div>
+                        <div class="bg-apex-dark border border-apex-border rounded-xl p-3.5">
+                            <div class="text-[11px] text-gray-400 uppercase">Maks. Hız / Ağırlık</div>
+                            <div class="font-semibold text-sm text-white mt-1">${bike.topSpeed} • ${bike.weight}</div>
+                        </div>
+                        <div class="bg-apex-dark border border-apex-border rounded-xl p-3.5">
+                            <div class="text-[11px] text-gray-400 uppercase">TR Ehliyet Sınıfı</div>
+                            <div class="font-semibold text-sm text-apex-orange mt-1">${bike.license}</div>
+                        </div>
+                        <div class="bg-apex-dark border border-apex-border rounded-xl p-3.5 col-span-2">
+                            <div class="text-[11px] text-gray-400 uppercase">En Yaygın Kullanıldığı Ülkeler</div>
+                            <div class="font-semibold text-sm text-white mt-1">${bike.topCountries.join(" • ")}</div>
+                        </div>
+                    </div>
+
+                    <div class="bg-apex-dark/70 border border-apex-border rounded-xl p-4">
+                        <div class="text-xs font-bold uppercase tracking-wider text-apex-orange mb-1.5">Neden Tercih Ediliyor?</div>
+                        <p class="text-gray-300 text-sm leading-relaxed">${bike.reason}</p>
+                    </div>
+                </div>
+            `;
+
+            bikeModal.classList.remove("hidden");
+            bikeModal.classList.add("flex");
+            document.body.style.overflow = "hidden";
+        }
+
+        function closeModal() {
+            bikeModal.classList.add("hidden");
+            bikeModal.classList.remove("flex");
+            document.body.style.overflow = "";
+        }
+
+        // EKİPMANLARI EKRANA BAS
+        function renderGears() {
+            const filtered = gears.filter(g => currentGearSegment === "Tümü" || g.segment === currentGearSegment);
+            gearGrid.innerHTML = filtered.map(g => `
+                <div class="bg-apex-card border border-apex-border rounded-2xl p-5 card-hover flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-start justify-between mb-3">
+                            <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-apex-orange/20 to-apex-red/10 border border-apex-orange/30 flex items-center justify-center text-apex-orange">
+                                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    ${g.icon}
+                                </svg>
+                            </div>
+                            <span class="px-2 py-0.5 rounded bg-apex-dark border border-apex-orange/40 text-[10px] font-mono text-apex-orange font-semibold">
+                                ${g.cert}
+                            </span>
+                        </div>
+
+                        <div class="flex items-center justify-between text-[11px] text-gray-400 uppercase tracking-wider font-semibold">
+                            <span>${g.category}</span>
+                            <span class="text-gray-300">${g.segment}</span>
+                        </div>
+                        <h3 class="font-display font-bold text-xl text-white mt-1 leading-tight">${g.name}</h3>
+                        
+                        <div class="mt-3 bg-apex-dark border border-apex-border rounded-lg p-2.5">
+                            <div class="flex justify-between items-center text-xs mb-1">
+                                <span class="text-gray-400 font-medium">F/P Puanı</span>
+                                <span class="font-display font-bold text-apex-orange text-sm">${g.fpScore} / 10</span>
+                            </div>
+                            <div class="w-full h-2 bg-apex-card rounded-full overflow-hidden">
+                                <div class="h-full bg-gradient-to-r from-apex-orange to-apex-red rounded-full" style="width: ${g.fpScore * 10}%"></div>
+                            </div>
+                        </div>
+
+                        <p class="text-xs text-gray-400 mt-3 leading-relaxed"><strong class="text-gray-200">Neden Alınır?</strong> ${g.whyBuy}</p>
+                    </div>
+
+                    <div class="mt-5 pt-3.5 border-t border-apex-border flex items-center justify-between">
+                        <span class="font-display font-bold text-lg text-white">${g.price}</span>
+                        <button onclick="showToast('${g.name} (${g.fpScore}/10 F/P) listeye eklendi.')" class="px-3 py-1.5 rounded-lg bg-apex-dark border border-apex-border hover:border-apex-orange text-xs font-semibold text-gray-200 hover:text-white transition-colors">
+                            İncele
+                        </button>
+                    </div>
+                </div>
+            `).join("");
+        }
+
+        // GÖRSEL BARLI KARŞILAŞTIRMA
+        function initComparison() {
+            const options = motorcycles.map(b => `<option value="${b.id}">${b.brand} ${b.model} (${b.cc} cc - ${b.hp} HP)</option>`).join("");
+            compareBike1.innerHTML = options;
+            compareBike2.innerHTML = options;
+            compareBike1.value = 10; // Yamaha MT-07
+            compareBike2.value = 15; // Yamaha YZF-R1
+            renderComparison();
+        }
+
+        function renderComparison() {
+            const b1 = motorcycles.find(b => b.id == compareBike1.value);
+            const b2 = motorcycles.find(b => b.id == compareBike2.value);
+            if (!b1 || !b2) return;
+
+            const maxCC = Math.max(b1.cc, b2.cc);
+            const maxHP = Math.max(b1.hp, b2.hp);
+            const maxTQ = Math.max(b1.torque, b2.torque);
+
+            const makeBar = (val, max, unit, isWinner) => `
+                <div class="space-y-1">
+                    <div class="flex justify-between text-xs font-semibold ${isWinner ? 'text-apex-orange' : 'text-gray-200'}">
+                        <span>${val} ${unit}</span>
+                        ${isWinner ? '<span class="text-[10px] px-1.5 rounded bg-apex-orange/20">▲</span>' : ''}
+                    </div>
+                    <div class="w-full h-2.5 bg-apex-dark rounded-full overflow-hidden border border-apex-border">
+                        <div class="h-full ${isWinner ? 'bg-gradient-to-r from-apex-orange to-apex-red' : 'bg-gray-500'} rounded-full transition-all duration-500" style="width: ${(val / max) * 100}%"></div>
+                    </div>
+                </div>
+            `;
+
+            const rows = [
+                { label: "Kategori", v1: b1.category, v2: b2.category },
+                { label: "Ehliyet (TR)", v1: b1.license, v2: b2.license },
+                { label: "Motor Hacmi (cc)", v1: makeBar(b1.cc, maxCC, "cc", b1.cc > b2.cc), v2: makeBar(b2.cc, maxCC, "cc", b2.cc > b1.cc) },
+                { label: "Beygir Gücü (HP)", v1: makeBar(b1.hp, maxHP, "HP", b1.hp > b2.hp), v2: makeBar(b2.hp, maxHP, "HP", b2.hp > b1.hp) },
+                { label: "Tork (Nm)", v1: makeBar(b1.torque, maxTQ, "Nm", b1.torque > b2.torque), v2: makeBar(b2.torque, maxTQ, "Nm", b2.torque > b1.torque) },
+                { label: "Ağırlık", v1: b1.weight, v2: b2.weight },
+                { label: "Maksimum Hız", v1: b1.topSpeed, v2: b2.topSpeed }
+            ];
+
+            comparisonResult.innerHTML = `
+                <table class="w-full text-left border-collapse">
+                    <thead>
+                        <tr class="border-b border-apex-border">
+                            <th class="py-3.5 px-4 text-xs font-semibold uppercase tracking-wider text-gray-400 w-1/4">Özellik</th>
+                            <th class="py-3.5 px-4 font-display font-bold text-xl text-white w-[37.5%]">${b1.brand} ${b1.model}</th>
+                            <th class="py-3.5 px-4 font-display font-bold text-xl text-white w-[37.5%]">${b2.brand} ${b2.model}</th>
+                        </tr>
+                    </thead>
+                    <tbody class="divide-y divide-apex-border/60 text-sm">
+                        ${rows.map(r => `
+                            <tr class="hover:bg-apex-dark/60 transition-colors">
+                                <td class="py-3.5 px-4 text-gray-400 font-medium">${r.label}</td>
+                                <td class="py-3.5 px-4 text-gray-200">${r.v1}</td>
+                                <td class="py-3.5 px-4 text-gray-200">${r.v2}</td>
+                            </tr>
+                        `).join("")}
+                    </tbody>
+                </table>
+            `;
+        }
+
+        // Event Listeners
+        catBtns.forEach(btn => {
+            btn.addEventListener("click", () => {
+                currentCategory = btn.dataset.category;
+                updateCategoryButtons();
+                renderBikes();
+                trackEvent("filter_bikes", `Kategori: ${currentCategory}`);
+            });
+        });
+
+        gearBtns.forEach(btn => {
+            btn.addEventListener("click", () => {
+                currentGearSegment = btn.dataset.segment;
+                gearBtns.forEach(b => {
+                    b.className = b.dataset.segment === currentGearSegment
+                        ? "gear-btn px-4 py-2 rounded-lg text-sm font-semibold bg-apex-orange text-white transition-all"
+                        : "gear-btn px-4 py-2 rounded-lg text-sm font-semibold bg-apex-dark text-gray-300 border border-apex-border hover:border-apex-orange transition-all";
+                });
+                renderGears();
+                trackEvent("filter_gear", `Segment: ${currentGearSegment}`);
+            });
+        });
+
+        ccFilter.addEventListener("change", (e) => {
+            currentCC = e.target.value;
+            renderBikes();
+            trackEvent("filter_bikes", `Hacim: ${currentCC}`);
+        });
+        globalSearch.addEventListener("input", (e) => { searchQuery = e.target.value; mobileSearch.value = searchQuery; renderBikes(); });
+        mobileSearch.addEventListener("input", (e) => { searchQuery = e.target.value; globalSearch.value = searchQuery; renderBikes(); });
+        compareBike1.addEventListener("change", () => {
+            renderComparison();
+            const b1 = motorcycles.find(b => b.id == compareBike1.value);
+            const b2 = motorcycles.find(b => b.id == compareBike2.value);
+            if (b1 && b2) trackEvent("compare_motorcycles", `${b1.model} vs ${b2.model}`);
+        });
+        compareBike2.addEventListener("change", () => {
+            renderComparison();
+            const b1 = motorcycles.find(b => b.id == compareBike1.value);
+            const b2 = motorcycles.find(b => b.id == compareBike2.value);
+            if (b1 && b2) trackEvent("compare_motorcycles", `${b1.model} vs ${b2.model}`);
+        });
+
+        resetStatsBtn.addEventListener("click", () => {
+            saveStats(getEmptyStats());
+            renderStatsPanel();
+            showToast("Tüm istatistik verileri sıfırlandı.");
+        });
+
+        backToSiteBtn.addEventListener("click", () => {
+            if (window.location.hash.toLowerCase() === "#istatistikler") {
+                window.location.hash = "";
+            } else {
+                history.pushState("", document.title, window.location.pathname.replace(/\/istatistikler\/?$/i, "/") || "/");
+            }
+            checkStatsRoute();
+        });
+
+        window.addEventListener("hashchange", checkStatsRoute);
+        window.addEventListener("popstate", checkStatsRoute);
+
+        closeModalBtn.addEventListener("click", closeModal);
+        bikeModal.addEventListener("click", (e) => { if (e.target === bikeModal) closeModal(); });
+        document.addEventListener("keydown", (e) => { if (e.key === "Escape") closeModal(); });
+        mobileMenuBtn.addEventListener("click", () => mobileMenu.classList.toggle("hidden"));
+
+        // Başlangıç
+        window.addEventListener("DOMContentLoaded", () => {
+            renderBikes();
+            renderGears();
+            initComparison();
+            const isStatsRoute = window.location.pathname.toLowerCase().includes("/istatistikler") || window.location.hash.toLowerCase() === "#istatistikler";
+            if (!isStatsRoute) {
+                trackEvent("page_view", window.location.pathname);
+            }
+            checkStatsRoute();
+        });
+    </script>
+</body>
+</html>
